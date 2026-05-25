@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love You Card</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fff0f5;
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+    }
+    .card {
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+    }
+    .card h1 {
+      color: #d6336c;
+      font-size: 3em;
+      margin: 0;
+      transition: text-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .glow {
+      text-shadow: 0 0 25px rgba(255, 105, 180, 0.9), 
+                   0 0 50px rgba(255, 20, 147, 0.7);
+      transform: scale(1.1);
+    }
+    .heart {
+      position: absolute;
+      top: -50px;
+      font-size: 20px;
+      color: #ff3366;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="loveCard">
+    <h1>I Love You ❤️</h1>
+  </div>
+
+  <script>
+    const card = document.getElementById('loveCard');
+
+    // Glow effect on click/touch
+    card.addEventListener('mousedown', () => {
+      card.querySelector('h1').classList.add('glow');
+    });
+    card.addEventListener('mouseup', () => {
+      card.querySelector('h1').classList.remove('glow');
+    });
+    card.addEventListener('touchstart', () => {
+      card.querySelector('h1').classList.add('glow');
+    });
+    card.addEventListener('touchend', () => {
+      card.querySelector('h1').classList.remove('glow');
+    });
+
+    // Create falling hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '💖';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+
+      // Remove after animation
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    // Generate hearts continuously
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
